@@ -504,5 +504,10 @@ namespace FileFolderManager
         {
 
         }
+
+        private void picOperationsLogIcon_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

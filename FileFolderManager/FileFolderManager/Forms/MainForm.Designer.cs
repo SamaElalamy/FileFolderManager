@@ -34,6 +34,7 @@
             this.lblSubTitle = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
             this.pnlNavigation = new System.Windows.Forms.Panel();
+            this.lblQuickAccess = new System.Windows.Forms.Label();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.btnThisPC = new System.Windows.Forms.Button();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
@@ -46,8 +47,8 @@
             this.btnDesktop = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnHome = new System.Windows.Forms.Button();
-            this.lblQuickAccess = new System.Windows.Forms.Label();
             this.pnlOperations = new System.Windows.Forms.Panel();
+            this.lblOperations = new System.Windows.Forms.Label();
             this.btnDriveInfo = new System.Windows.Forms.Button();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnOpen = new System.Windows.Forms.Button();
@@ -57,7 +58,6 @@
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnCreateFolder = new System.Windows.Forms.Button();
             this.btnCreateFile = new System.Windows.Forms.Button();
-            this.lblOperations = new System.Windows.Forms.Label();
             this.pnlPath = new System.Windows.Forms.Panel();
             this.btnBack = new System.Windows.Forms.Button();
             this.btnResfresh = new System.Windows.Forms.Button();
@@ -70,7 +70,9 @@
             this.pnlBottom = new System.Windows.Forms.Panel();
             this.pnlDetails = new System.Windows.Forms.Panel();
             this.lblFileDetails = new System.Windows.Forms.Label();
+            this.picFileDetailsIcon = new System.Windows.Forms.PictureBox();
             this.pnlLog = new System.Windows.Forms.Panel();
+            this.picOperationsLogIcon = new System.Windows.Forms.PictureBox();
             this.lblOperationLog = new System.Windows.Forms.Label();
             this.btnClearLog = new System.Windows.Forms.Button();
             this.rtbLog = new System.Windows.Forms.RichTextBox();
@@ -97,7 +99,9 @@
             this.pnlPath.SuspendLayout();
             this.pnlBottom.SuspendLayout();
             this.pnlDetails.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFileDetailsIcon)).BeginInit();
             this.pnlLog.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picOperationsLogIcon)).BeginInit();
             this.statusStripMain.SuspendLayout();
             this.pnlWorkspace.SuspendLayout();
             this.SuspendLayout();
@@ -111,7 +115,7 @@
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1232, 76);
+            this.pnlHeader.Size = new System.Drawing.Size(1012, 76);
             this.pnlHeader.TabIndex = 0;
             // 
             // pictureBox7
@@ -149,6 +153,7 @@
             // pnlNavigation
             // 
             this.pnlNavigation.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
+            this.pnlNavigation.Controls.Add(this.lblQuickAccess);
             this.pnlNavigation.Controls.Add(this.pictureBox6);
             this.pnlNavigation.Controls.Add(this.btnThisPC);
             this.pnlNavigation.Controls.Add(this.pictureBox5);
@@ -161,13 +166,24 @@
             this.pnlNavigation.Controls.Add(this.btnDesktop);
             this.pnlNavigation.Controls.Add(this.pictureBox1);
             this.pnlNavigation.Controls.Add(this.btnHome);
-            this.pnlNavigation.Controls.Add(this.lblQuickAccess);
             this.pnlNavigation.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlNavigation.Location = new System.Drawing.Point(0, 76);
             this.pnlNavigation.Name = "pnlNavigation";
             this.pnlNavigation.Size = new System.Drawing.Size(201, 895);
             this.pnlNavigation.TabIndex = 1;
             this.pnlNavigation.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlNavigation_Paint);
+            // 
+            // lblQuickAccess
+            // 
+            this.lblQuickAccess.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(155)))), ((int)(((byte)(188)))));
+            this.lblQuickAccess.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblQuickAccess.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblQuickAccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
+            this.lblQuickAccess.Location = new System.Drawing.Point(0, 0);
+            this.lblQuickAccess.Name = "lblQuickAccess";
+            this.lblQuickAccess.Size = new System.Drawing.Size(201, 40);
+            this.lblQuickAccess.TabIndex = 2;
+            this.lblQuickAccess.Text = "Quick Access                                          ";
             // 
             // pictureBox6
             // 
@@ -304,22 +320,10 @@
             this.btnHome.Text = "Home";
             this.btnHome.UseVisualStyleBackColor = false;
             // 
-            // lblQuickAccess
-            // 
-            this.lblQuickAccess.AutoSize = true;
-            this.lblQuickAccess.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
-            this.lblQuickAccess.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lblQuickAccess.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblQuickAccess.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
-            this.lblQuickAccess.Location = new System.Drawing.Point(0, 0);
-            this.lblQuickAccess.Name = "lblQuickAccess";
-            this.lblQuickAccess.Size = new System.Drawing.Size(201, 38);
-            this.lblQuickAccess.TabIndex = 2;
-            this.lblQuickAccess.Text = "Quick Access :";
-            // 
             // pnlOperations
             // 
             this.pnlOperations.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
+            this.pnlOperations.Controls.Add(this.lblOperations);
             this.pnlOperations.Controls.Add(this.btnDriveInfo);
             this.pnlOperations.Controls.Add(this.btnSearch);
             this.pnlOperations.Controls.Add(this.btnOpen);
@@ -329,12 +333,25 @@
             this.pnlOperations.Controls.Add(this.btnDelete);
             this.pnlOperations.Controls.Add(this.btnCreateFolder);
             this.pnlOperations.Controls.Add(this.btnCreateFile);
-            this.pnlOperations.Controls.Add(this.lblOperations);
             this.pnlOperations.Dock = System.Windows.Forms.DockStyle.Right;
-            this.pnlOperations.Location = new System.Drawing.Point(1012, 76);
+            this.pnlOperations.Location = new System.Drawing.Point(1012, 0);
             this.pnlOperations.Name = "pnlOperations";
-            this.pnlOperations.Size = new System.Drawing.Size(220, 895);
+            this.pnlOperations.Size = new System.Drawing.Size(220, 971);
             this.pnlOperations.TabIndex = 2;
+            // 
+            // lblOperations
+            // 
+            this.lblOperations.AutoSize = true;
+            this.lblOperations.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(155)))), ((int)(((byte)(188)))));
+            this.lblOperations.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblOperations.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblOperations.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
+            this.lblOperations.Location = new System.Drawing.Point(0, 0);
+            this.lblOperations.Name = "lblOperations";
+            this.lblOperations.Size = new System.Drawing.Size(529, 38);
+            this.lblOperations.TabIndex = 0;
+            this.lblOperations.Text = "Operations                                              ";
+            this.lblOperations.Click += new System.EventHandler(this.lblOperations_Click);
             // 
             // btnDriveInfo
             // 
@@ -453,20 +470,6 @@
             this.btnCreateFile.UseVisualStyleBackColor = false;
             this.btnCreateFile.Click += new System.EventHandler(this.btnCreateFile_Click);
             // 
-            // lblOperations
-            // 
-            this.lblOperations.AutoSize = true;
-            this.lblOperations.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
-            this.lblOperations.Dock = System.Windows.Forms.DockStyle.Left;
-            this.lblOperations.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOperations.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
-            this.lblOperations.Location = new System.Drawing.Point(0, 0);
-            this.lblOperations.Name = "lblOperations";
-            this.lblOperations.Size = new System.Drawing.Size(177, 38);
-            this.lblOperations.TabIndex = 0;
-            this.lblOperations.Text = "Operations :";
-            this.lblOperations.Click += new System.EventHandler(this.lblOperations_Click);
-            // 
             // pnlPath
             // 
             this.pnlPath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(155)))), ((int)(((byte)(188)))));
@@ -476,14 +479,14 @@
             this.pnlPath.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlPath.Location = new System.Drawing.Point(0, 0);
             this.pnlPath.Name = "pnlPath";
-            this.pnlPath.Size = new System.Drawing.Size(811, 71);
+            this.pnlPath.Size = new System.Drawing.Size(811, 38);
             this.pnlPath.TabIndex = 0;
             // 
             // btnBack
             // 
             this.btnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
             this.btnBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
-            this.btnBack.Location = new System.Drawing.Point(4, 3);
+            this.btnBack.Location = new System.Drawing.Point(3, -1);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(75, 39);
             this.btnBack.TabIndex = 1;
@@ -494,7 +497,7 @@
             // 
             this.btnResfresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
             this.btnResfresh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
-            this.btnResfresh.Location = new System.Drawing.Point(87, 3);
+            this.btnResfresh.Location = new System.Drawing.Point(84, -1);
             this.btnResfresh.Name = "btnResfresh";
             this.btnResfresh.Size = new System.Drawing.Size(75, 39);
             this.btnResfresh.TabIndex = 2;
@@ -504,13 +507,12 @@
             // txtCurrentPath
             // 
             this.txtCurrentPath.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
-            this.txtCurrentPath.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.txtCurrentPath.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCurrentPath.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.txtCurrentPath.Location = new System.Drawing.Point(0, 44);
+            this.txtCurrentPath.Location = new System.Drawing.Point(337, 8);
             this.txtCurrentPath.Name = "txtCurrentPath";
             this.txtCurrentPath.ReadOnly = true;
-            this.txtCurrentPath.Size = new System.Drawing.Size(811, 27);
+            this.txtCurrentPath.Size = new System.Drawing.Size(468, 27);
             this.txtCurrentPath.TabIndex = 1;
             this.txtCurrentPath.Text = "C:\\Users\\Student\\Dashboard";
             this.txtCurrentPath.TextChanged += new System.EventHandler(this.txtCurrentPath_TextChanged);
@@ -528,10 +530,10 @@
             this.lvFiles.FullRowSelect = true;
             this.lvFiles.GridLines = true;
             this.lvFiles.HideSelection = false;
-            this.lvFiles.Location = new System.Drawing.Point(0, 71);
+            this.lvFiles.Location = new System.Drawing.Point(0, 38);
             this.lvFiles.MultiSelect = false;
             this.lvFiles.Name = "lvFiles";
-            this.lvFiles.Size = new System.Drawing.Size(811, 608);
+            this.lvFiles.Size = new System.Drawing.Size(811, 625);
             this.lvFiles.TabIndex = 1;
             this.lvFiles.UseCompatibleStateImageBehavior = false;
             this.lvFiles.View = System.Windows.Forms.View.Details;
@@ -563,7 +565,7 @@
             this.pnlBottom.Controls.Add(this.pnlDetails);
             this.pnlBottom.Controls.Add(this.pnlLog);
             this.pnlBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlBottom.Location = new System.Drawing.Point(0, 679);
+            this.pnlBottom.Location = new System.Drawing.Point(0, 663);
             this.pnlBottom.Name = "pnlBottom";
             this.pnlBottom.Size = new System.Drawing.Size(811, 190);
             this.pnlBottom.TabIndex = 2;
@@ -572,6 +574,7 @@
             // 
             this.pnlDetails.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
             this.pnlDetails.Controls.Add(this.lblFileDetails);
+            this.pnlDetails.Controls.Add(this.picFileDetailsIcon);
             this.pnlDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlDetails.Location = new System.Drawing.Point(0, 0);
             this.pnlDetails.Name = "pnlDetails";
@@ -580,19 +583,32 @@
             // 
             // lblFileDetails
             // 
-            this.lblFileDetails.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblFileDetails.AutoSize = true;
+            this.lblFileDetails.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.lblFileDetails.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFileDetails.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
-            this.lblFileDetails.Location = new System.Drawing.Point(0, 0);
+            this.lblFileDetails.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
+            this.lblFileDetails.Location = new System.Drawing.Point(53, 3);
             this.lblFileDetails.Name = "lblFileDetails";
             this.lblFileDetails.Padding = new System.Windows.Forms.Padding(5);
-            this.lblFileDetails.Size = new System.Drawing.Size(305, 190);
+            this.lblFileDetails.Size = new System.Drawing.Size(127, 38);
             this.lblFileDetails.TabIndex = 0;
             this.lblFileDetails.Text = "File Details";
+            // 
+            // picFileDetailsIcon
+            // 
+            this.picFileDetailsIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picFileDetailsIcon.Image = global::FileFolderManager.Properties.Resources.File_Details_Icon;
+            this.picFileDetailsIcon.Location = new System.Drawing.Point(0, -3);
+            this.picFileDetailsIcon.Name = "picFileDetailsIcon";
+            this.picFileDetailsIcon.Size = new System.Drawing.Size(55, 48);
+            this.picFileDetailsIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFileDetailsIcon.TabIndex = 3;
+            this.picFileDetailsIcon.TabStop = false;
             // 
             // pnlLog
             // 
             this.pnlLog.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.pnlLog.Controls.Add(this.picOperationsLogIcon);
             this.pnlLog.Controls.Add(this.lblOperationLog);
             this.pnlLog.Controls.Add(this.btnClearLog);
             this.pnlLog.Controls.Add(this.rtbLog);
@@ -602,14 +618,25 @@
             this.pnlLog.Size = new System.Drawing.Size(506, 190);
             this.pnlLog.TabIndex = 3;
             // 
+            // picOperationsLogIcon
+            // 
+            this.picOperationsLogIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picOperationsLogIcon.Image = global::FileFolderManager.Properties.Resources.Operations_Log_Icon;
+            this.picOperationsLogIcon.Location = new System.Drawing.Point(1, 3);
+            this.picOperationsLogIcon.Name = "picOperationsLogIcon";
+            this.picOperationsLogIcon.Size = new System.Drawing.Size(36, 28);
+            this.picOperationsLogIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picOperationsLogIcon.TabIndex = 3;
+            this.picOperationsLogIcon.TabStop = false;
+            this.picOperationsLogIcon.Click += new System.EventHandler(this.picOperationsLogIcon_Click);
+            // 
             // lblOperationLog
             // 
             this.lblOperationLog.AutoSize = true;
             this.lblOperationLog.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.lblOperationLog.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblOperationLog.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOperationLog.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
-            this.lblOperationLog.Location = new System.Drawing.Point(0, 0);
+            this.lblOperationLog.Location = new System.Drawing.Point(43, 3);
             this.lblOperationLog.Name = "lblOperationLog";
             this.lblOperationLog.Size = new System.Drawing.Size(156, 28);
             this.lblOperationLog.TabIndex = 0;
@@ -621,11 +648,11 @@
             this.btnClearLog.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClearLog.AutoSize = true;
             this.btnClearLog.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(193)))), ((int)(((byte)(18)))), ((int)(((byte)(31)))));
-            this.btnClearLog.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClearLog.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClearLog.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
-            this.btnClearLog.Location = new System.Drawing.Point(389, 141);
+            this.btnClearLog.Location = new System.Drawing.Point(384, 141);
             this.btnClearLog.Name = "btnClearLog";
-            this.btnClearLog.Size = new System.Drawing.Size(96, 35);
+            this.btnClearLog.Size = new System.Drawing.Size(101, 35);
             this.btnClearLog.TabIndex = 2;
             this.btnClearLog.Text = "Clear Log";
             this.btnClearLog.UseVisualStyleBackColor = false;
@@ -656,9 +683,9 @@
             this.spacer3,
             this.lblThreadId});
             this.statusStripMain.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.HorizontalStackWithOverflow;
-            this.statusStripMain.Location = new System.Drawing.Point(201, 945);
+            this.statusStripMain.Location = new System.Drawing.Point(201, 929);
             this.statusStripMain.Name = "statusStripMain";
-            this.statusStripMain.Size = new System.Drawing.Size(811, 26);
+            this.statusStripMain.Size = new System.Drawing.Size(811, 42);
             this.statusStripMain.SizingGrip = false;
             this.statusStripMain.TabIndex = 4;
             this.statusStripMain.Text = "statusStrip1";
@@ -666,36 +693,43 @@
             // lblStatus
             // 
             this.lblStatus.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(48)))), ((int)(((byte)(73)))));
-            this.lblStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
+            this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(239)))), ((int)(((byte)(189)))));
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(50, 20);
+            this.lblStatus.Padding = new System.Windows.Forms.Padding(0, 6, 0, 6);
+            this.lblStatus.Size = new System.Drawing.Size(52, 36);
             this.lblStatus.Text = "Ready";
+            this.lblStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // spacer1
             // 
             this.spacer1.Name = "spacer1";
-            this.spacer1.Size = new System.Drawing.Size(0, 20);
+            this.spacer1.Size = new System.Drawing.Size(0, 36);
             this.spacer1.Spring = true;
             // 
             // lblOperation
             // 
-            this.lblOperation.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
+            this.lblOperation.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(218)))));
             this.lblOperation.Name = "lblOperation";
-            this.lblOperation.Size = new System.Drawing.Size(141, 20);
+            this.lblOperation.Padding = new System.Windows.Forms.Padding(0, 8, 0, 8);
+            this.lblOperation.Size = new System.Drawing.Size(141, 36);
+            this.lblOperation.Spring = true;
             this.lblOperation.Text = "No active operation";
+            this.lblOperation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // spacer2
             // 
             this.spacer2.Name = "spacer2";
-            this.spacer2.Size = new System.Drawing.Size(0, 20);
+            this.spacer2.Size = new System.Drawing.Size(0, 36);
             this.spacer2.Spring = true;
             // 
             // lblProgress
             // 
             this.lblProgress.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(155)))), ((int)(((byte)(188)))));
+            this.lblProgress.AutoSize = false;
             this.lblProgress.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
             this.lblProgress.Name = "lblProgress";
-            this.lblProgress.Size = new System.Drawing.Size(29, 20);
+            this.lblProgress.Size = new System.Drawing.Size(40, 36);
             this.lblProgress.Text = "0%";
             // 
             // progressBarOperation
@@ -703,13 +737,13 @@
             this.progressBarOperation.AutoSize = false;
             this.progressBarOperation.ForeColor = System.Drawing.SystemColors.Info;
             this.progressBarOperation.Name = "progressBarOperation";
-            this.progressBarOperation.Size = new System.Drawing.Size(110, 18);
+            this.progressBarOperation.Size = new System.Drawing.Size(120, 16);
             this.progressBarOperation.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
             // 
             // spacer3
             // 
             this.spacer3.Name = "spacer3";
-            this.spacer3.Size = new System.Drawing.Size(0, 20);
+            this.spacer3.Size = new System.Drawing.Size(0, 36);
             this.spacer3.Spring = true;
             // 
             // lblThreadId
@@ -718,7 +752,8 @@
             this.lblThreadId.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(240)))), ((int)(((byte)(213)))));
             this.lblThreadId.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(155)))), ((int)(((byte)(188)))));
             this.lblThreadId.Name = "lblThreadId";
-            this.lblThreadId.Size = new System.Drawing.Size(70, 20);
+            this.lblThreadId.Padding = new System.Windows.Forms.Padding(0, 8, 0, 8);
+            this.lblThreadId.Size = new System.Drawing.Size(70, 36);
             this.lblThreadId.Text = "Thread: 0";
             // 
             // pnlWorkspace
@@ -730,7 +765,7 @@
             this.pnlWorkspace.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlWorkspace.Location = new System.Drawing.Point(201, 76);
             this.pnlWorkspace.Name = "pnlWorkspace";
-            this.pnlWorkspace.Size = new System.Drawing.Size(811, 869);
+            this.pnlWorkspace.Size = new System.Drawing.Size(811, 853);
             this.pnlWorkspace.TabIndex = 5;
             // 
             // MainForm
@@ -742,8 +777,8 @@
             this.Controls.Add(this.pnlWorkspace);
             this.Controls.Add(this.statusStripMain);
             this.Controls.Add(this.pnlNavigation);
-            this.Controls.Add(this.pnlOperations);
             this.Controls.Add(this.pnlHeader);
+            this.Controls.Add(this.pnlOperations);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -755,7 +790,6 @@
             this.pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             this.pnlNavigation.ResumeLayout(false);
-            this.pnlNavigation.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
@@ -768,8 +802,11 @@
             this.pnlPath.PerformLayout();
             this.pnlBottom.ResumeLayout(false);
             this.pnlDetails.ResumeLayout(false);
+            this.pnlDetails.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picFileDetailsIcon)).EndInit();
             this.pnlLog.ResumeLayout(false);
             this.pnlLog.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picOperationsLogIcon)).EndInit();
             this.statusStripMain.ResumeLayout(false);
             this.statusStripMain.PerformLayout();
             this.pnlWorkspace.ResumeLayout(false);
@@ -835,6 +872,8 @@
         private System.Windows.Forms.ToolStripStatusLabel spacer1;
         private System.Windows.Forms.ToolStripStatusLabel spacer2;
         private System.Windows.Forms.ToolStripStatusLabel spacer3;
+        private System.Windows.Forms.PictureBox picFileDetailsIcon;
+        private System.Windows.Forms.PictureBox picOperationsLogIcon;
     }
 }
 
