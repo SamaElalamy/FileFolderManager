@@ -54,6 +54,8 @@
     <Compile Include="FileFolderManager\Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="FileFolderManager\Services\FileTextService.cs" />
+    <Compile Include="FileFolderManager\Services\SyncAndLogManager.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FileFolderManager\Forms\MainForm.resx">
@@ -84,7 +86,6 @@
   <ItemGroup>
     <Folder Include="FileFolderManager\Models\" />
     <Folder Include="FileFolderManager\Resources\" />
-    <Folder Include="FileFolderManager\Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

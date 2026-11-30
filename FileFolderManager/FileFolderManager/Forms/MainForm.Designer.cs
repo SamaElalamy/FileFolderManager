@@ -349,6 +349,7 @@
             this.btnWriteFile.TabIndex = 5;
             this.btnWriteFile.Text = "Write File";
             this.btnWriteFile.UseVisualStyleBackColor = false;
+            this.btnWriteFile.Click += new System.EventHandler(this.btnWriteFile_Click);
             // 
             // btnReadFIle
             // 
@@ -360,6 +361,7 @@
             this.btnReadFIle.TabIndex = 4;
             this.btnReadFIle.Text = "Read File";
             this.btnReadFIle.UseVisualStyleBackColor = false;
+            this.btnReadFIle.Click += new System.EventHandler(this.btnReadFIle_Click);
             // 
             // btnDelete
             // 
@@ -562,6 +564,7 @@
             this.btnClearLog.TabIndex = 2;
             this.btnClearLog.Text = "Clear Log";
             this.btnClearLog.UseVisualStyleBackColor = false;
+            this.btnClearLog.Click += new System.EventHandler(this.btnClearLog_Click);
             // 
             // rtbLog
             // 
