@@ -7,11 +7,11 @@ namespace FileFolderManager
 {
     public class FileOperations
     {
-        private readonly Action<string> _log;
+        private readonly Action<string, string> _log;
 
-        public FileOperations(Action<string> logAction)
+        public FileOperations(Action<string, string> logAction)
         {
-            _log = logAction;
+            _log = logAction ?? ((Type, msg) => { });
         }
 
         public bool CreateFile(string currentPath, string fileName)
@@ -21,16 +21,16 @@ namespace FileFolderManager
                 string fullPath = Path.Combine(currentPath, fileName);
                 if (File.Exists(fullPath))
                 {
-                    _log($"File already exists: {fileName}");
+                    _log("Error", $"File already exists: {fileName}");
                     return false;
                 }
                 using (File.Create(fullPath)) { }
-                _log($"Created file: {fileName}");
+                _log("Created", $"Created file: {fileName}");
                 return true;
             }
             catch (Exception ex)
             {
-                _log($"Error creating file: {ex.Message}");
+                _log("Error", $"Error creating file: {ex.Message}");
                 return false;
             }
         }
@@ -42,16 +42,16 @@ namespace FileFolderManager
                 string fullPath = Path.Combine(currentPath, folderName);
                 if (Directory.Exists(fullPath))
                 {
-                    _log($"Folder already exists: {folderName}");
+                    _log("Error", $"Folder already exists: {folderName}");
                     return false;
                 }
                 Directory.CreateDirectory(fullPath);
-                _log($"Created folder: {folderName}");
+                _log("Created", $"Created folder: {folderName}");
                 return true;
             }
             catch (Exception ex)
             {
-                _log($"Error creating folder: {ex.Message}");
+                _log("Error", $"Error creating folder: {ex.Message}");
                 return false;
             }
         }
@@ -63,31 +63,31 @@ namespace FileFolderManager
                 if (File.Exists(fullPath))
                 {
                     File.Delete(fullPath);
-                    _log($"Deleted file: {Path.GetFileName(fullPath)}");
+                    _log("Deleted", $"Deleted file: {Path.GetFileName(fullPath)}");
                     return true;
                 }
                 if (Directory.Exists(fullPath))
                 {
                     Directory.Delete(fullPath, true);
-                    _log($"Deleted folder: {Path.GetFileName(fullPath)}");
+                    _log("Deleted", $"Deleted folder: {Path.GetFileName(fullPath)}");
                     return true;
                 }
-                _log("Item not found!");
+                _log("Error","Item not found!");
                 return false;
             }
             catch (UnauthorizedAccessException)
             {
-                _log("Error: Permission denied.");
+                _log("Error", "Error: Permission denied.");
                 return false;
             }
             catch (IOException ex)
             {
-                _log($"Error: {ex.Message}");
+                _log("Error", $"Error: {ex.Message}");
                 return false;
             }
             catch (Exception ex)
             {
-                _log($"Error deleting: {ex.Message}");
+                _log("Error", $"Error deleting: {ex.Message}");
                 return false;
             }
         }
@@ -98,19 +98,19 @@ namespace FileFolderManager
             {
                 if (!File.Exists(fullPath) && !Directory.Exists(fullPath))
                 {
-                    _log("Item not found.");
+                    _log("Error", "Item not found.");
                     return false;
                 }
                 ProcessStartInfo processStartInfo = new ProcessStartInfo();
                 processStartInfo.FileName = fullPath;
                 processStartInfo.UseShellExecute = true;
                 Process.Start(processStartInfo);
-                _log($"Opened: {Path.GetFileName(fullPath)}");
+                _log("Opened", $"Opened: {Path.GetFileName(fullPath)}");
                 return true;
             }
             catch (Exception ex)
             {
-                _log($"Error opening: {ex.Message}");
+                _log("Error", $"Error opening: {ex.Message}");
                 return false;
             }
         }
