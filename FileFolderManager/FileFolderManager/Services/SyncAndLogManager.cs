@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -7,11 +8,14 @@ using System.Windows.Forms;
 
 namespace FileFolderManager.Services
 {
-    public class SyncAndLogManager
+    public class SyncAndLogManager : IDisposable
     {
         
-        private readonly object _counterLock = new object();
+        private static readonly Lazy<SyncAndLogManager> _instance =
+            new Lazy<SyncAndLogManager>(() => new SyncAndLogManager());
+        public static SyncAndLogManager Instance => _instance.Value;
 
+        private readonly object _counterLock = new object();
         private readonly Mutex _logMutex = new Mutex(false, "Global_FileFolderManager_Log_Mutex");
 
         private readonly Dictionary<string, int> _operationCounts =
@@ -52,18 +56,18 @@ namespace FileFolderManager.Services
             try
             {
                 File.AppendAllText(_logFilePath, logLine + Environment.NewLine, Encoding.UTF8);
-
-                if (uiControl != null && !uiControl.IsDisposed)
-                {
-                    if (uiControl.InvokeRequired)
-                        uiControl.Invoke(new Action(() => appendToLogUi(logLine)));
-                    else
-                        appendToLogUi(logLine);
-                }
             }
             finally
             {
                 _logMutex.ReleaseMutex();
+            }
+
+            if (uiControl != null && !uiControl.IsDisposed && appendToLogUi != null)
+            {
+                if (uiControl.InvokeRequired)
+                    uiControl.BeginInvoke(new Action(() => appendToLogUi(logLine)));
+                else
+                    appendToLogUi(logLine);
             }
         }
 
@@ -103,6 +107,11 @@ namespace FileFolderManager.Services
             {
                 _logMutex.ReleaseMutex();
             }
+        }
+
+        public void Dispose()
+        {
+            _logMutex?.Dispose();
         }
     }
 }

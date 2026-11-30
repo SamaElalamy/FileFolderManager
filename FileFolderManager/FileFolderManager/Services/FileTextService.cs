@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.IO;
 using System.Text;
 using System.Threading;
@@ -9,11 +8,15 @@ namespace FileFolderManager.Services
 {
     public class FileTextService
     {
+        
+        private static readonly object _fileIoLock = new object();
+
         public void ReadTextFileOnThread(
             string filePath,
             Control uiControl,
             Action<string> onSuccess,
-            Action<string> onError)
+            Action<string> onError,
+            Action<string> appendToLogUi = null)
         {
             Thread readThread = new Thread(() =>
             {
@@ -25,9 +28,21 @@ namespace FileFolderManager.Services
                         return;
                     }
 
-                    Thread.Sleep(150);
+                    string content;
+                    lock (_fileIoLock)
+                    {
+                        content = File.ReadAllText(filePath, Encoding.UTF8);
+                    }
 
-                    string content = File.ReadAllText(filePath, Encoding.UTF8);
+                    if (appendToLogUi != null)
+                    {
+                        SyncAndLogManager.Instance.RecordOperation(
+                            "Read",
+                            $"Read '{Path.GetFileName(filePath)}' ({content.Length} chars)",
+                            uiControl,
+                            appendToLogUi);
+                    }
+
                     RunOnUi(uiControl, () => onSuccess?.Invoke(content));
                 }
                 catch (Exception ex)
@@ -47,7 +62,8 @@ namespace FileFolderManager.Services
             bool append,
             Control uiControl,
             Action onSuccess,
-            Action<string> onError)
+            Action<string> onError,
+            Action<string> appendToLogUi = null)
         {
             Thread writeThread = new Thread(() =>
             {
@@ -59,18 +75,29 @@ namespace FileFolderManager.Services
                         return;
                     }
 
-                    string folderPath = Path.GetDirectoryName(filePath);
-                    if (!string.IsNullOrWhiteSpace(folderPath) && !Directory.Exists(folderPath))
+                    lock (_fileIoLock)
                     {
-                        Directory.CreateDirectory(folderPath);
+                        string folderPath = Path.GetDirectoryName(filePath);
+                        if (!string.IsNullOrWhiteSpace(folderPath) && !Directory.Exists(folderPath))
+                        {
+                            Directory.CreateDirectory(folderPath);
+                        }
+
+                        if (append)
+                            File.AppendAllText(filePath, textToWrite ?? string.Empty, Encoding.UTF8);
+                        else
+                            File.WriteAllText(filePath, textToWrite ?? string.Empty, Encoding.UTF8);
                     }
 
-                    Thread.Sleep(150);
-
-                    if (append)
-                        File.AppendAllText(filePath, textToWrite, Encoding.UTF8);
-                    else
-                        File.WriteAllText(filePath, textToWrite, Encoding.UTF8);
+                    if (appendToLogUi != null)
+                    {
+                        string mode = append ? "Appended to" : "Wrote";
+                        SyncAndLogManager.Instance.RecordOperation(
+                            "Write",
+                            $"{mode} '{Path.GetFileName(filePath)}'",
+                            uiControl,
+                            appendToLogUi);
+                    }
 
                     RunOnUi(uiControl, () => onSuccess?.Invoke());
                 }
@@ -91,7 +118,7 @@ namespace FileFolderManager.Services
                 return;
 
             if (uiControl.InvokeRequired)
-                uiControl.Invoke(action);
+                uiControl.BeginInvoke(action);
             else
                 action();
         }
