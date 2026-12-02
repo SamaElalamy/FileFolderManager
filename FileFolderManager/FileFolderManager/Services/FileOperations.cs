@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 
 
-namespace FileFolderManager
+namespace FileFolderManager.Services
 {
     public class FileOperations
     {
@@ -11,7 +11,7 @@ namespace FileFolderManager
 
         public FileOperations(Action<string, string> logAction)
         {
-            _log = logAction ?? ((Type, msg) => { });
+            _log = logAction ?? ((type, msg) => { });
         }
 
         public bool CreateFile(string currentPath, string fileName)

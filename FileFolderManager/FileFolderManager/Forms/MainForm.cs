@@ -18,12 +18,14 @@ namespace FileFolderManager
         private readonly SyncAndLogManager _syncAndLog = new SyncAndLogManager();
         private readonly FileTextService _fileTextService = new FileTextService();
         private string _selectedFilePath = string.Empty;
+        private FileOperations _ops;
 
 
 
         public MainForm()
         {
             InitializeComponent();
+            _ops = new FileOperations((type, msg) => LogTeamOperation(type, msg));
         }
 
         private void lblTitle_Click(object sender, EventArgs e)
