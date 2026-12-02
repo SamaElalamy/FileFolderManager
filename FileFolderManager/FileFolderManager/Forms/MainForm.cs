@@ -26,6 +26,11 @@ namespace FileFolderManager
         {
             InitializeComponent();
             _ops = new FileOperations((type, msg) => LogTeamOperation(type, msg));
+
+            btnCreateFile.Click += btnCreateFile_Click;
+            btnCreateFolder.Click += btnCreateFolder_Click;
+            btnDelete.Click += btnDelete_Click;
+            btnOpen.Click += btnOpen_Click;
         }
 
         private void lblTitle_Click(object sender, EventArgs e)
@@ -318,6 +323,102 @@ namespace FileFolderManager
         public void LogTeamOperation(string operationType, string details)
         {
             _syncAndLog.RecordOperation(operationType, details, rtbLog, AppendLogLine);
+        }
+
+        // Create / Delete / Open 
+
+        private string GetSelectedPath()
+        {
+            if (lvFiles.SelectedItems.Count == 0)
+                return null;
+
+            var item = lvFiles.SelectedItems[0];
+            return item.Tag as string;
+        }
+
+        private string PromptForName(string title)
+        {
+            using (Form f = new Form())
+            using (TextBox txt = new TextBox())
+            using (Button ok = new Button())
+            using (Button cancel = new Button())
+            {
+                f.Text = title;
+                f.Width = 380;
+                f.Height = 140;
+                f.StartPosition = FormStartPosition.CenterParent;
+                f.FormBorderStyle = FormBorderStyle.FixedDialog;
+                f.MinimizeBox = false;
+                f.MaximizeBox = false;
+
+                txt.Left = 15; txt.Top = 15; txt.Width = 335;
+
+                ok.Text = "OK"; ok.DialogResult = DialogResult.OK;
+                ok.Left = 185; ok.Top = 50; ok.Width = 80;
+
+                cancel.Text = "Cancel"; cancel.DialogResult = DialogResult.Cancel;
+                cancel.Left = 270; cancel.Top = 50; cancel.Width = 80;
+
+                f.Controls.Add(txt);
+                f.Controls.Add(ok);
+                f.Controls.Add(cancel);
+                f.AcceptButton = ok;
+                f.CancelButton = cancel;
+
+                if (f.ShowDialog(this) == DialogResult.OK && !string.IsNullOrWhiteSpace(txt.Text))
+                    return txt.Text.Trim();
+                return null;
+            }
+        }
+
+        private void btnCreateFile_Click(object sender, EventArgs e)
+        {
+            string name = PromptForName("Create File (e.g. notes.txt)");
+            if (name == null) return;
+
+            if (_ops.CreateFile(txtCurrentPath.Text, name))
+                btnResfresh.PerformClick();
+        }
+
+        private void btnCreateFolder_Click(object sender, EventArgs e)
+        {
+            string name = PromptForName("Create Folder");
+            if (name == null) return;
+
+            if (_ops.CreateFolder(txtCurrentPath.Text, name))
+                btnResfresh.PerformClick();
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            string path = GetSelectedPath();
+            if (path == null)
+            {
+                MessageBox.Show(this, "Please select a file or folder first.", "Delete",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var confirm = MessageBox.Show(this,
+                $"Delete '{Path.GetFileName(path)}'?\nThis cannot be undone.",
+                "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (confirm != DialogResult.Yes) return;
+
+            if (_ops.Delete(path))
+                btnResfresh.PerformClick();
+        }
+
+        private void btnOpen_Click(object sender, EventArgs e)
+        {
+            string path = GetSelectedPath();
+            if (path == null)
+            {
+                MessageBox.Show(this, "Please select a file or folder first.", "Open",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            _ops.Open(path);
         }
 
 
