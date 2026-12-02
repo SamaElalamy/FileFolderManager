@@ -10,20 +10,15 @@ using System.Windows.Forms;
 using System.IO;
 using FileFolderManager.Services;
 
-
 namespace FileFolderManager
 {
     public partial class MainForm : System.Windows.Forms.Form
     {
-
         private readonly SyncAndLogManager _syncAndLog = new SyncAndLogManager();
         private readonly FileTextService _fileTextService = new FileTextService();
         private string _selectedFilePath = string.Empty;
 
-
-
         private NavigationService navigationService = new NavigationService();
-
         private bool isShowingDrives = false;
 
         public MainForm()
@@ -42,24 +37,18 @@ namespace FileFolderManager
             btnPictures.Click += btnPictures_Click;
 
             btnThisPC.Click += btnThisPC_Click;
-
             btnDriveInfo.Click += btnDriveInformation_Click;
-
 
             string initialPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             navigationService.NavigateTo(initialPath);
 
-
             UpdateCurrentPath();
-
             LoadDirectoryContents();
         }
-
 
         private void LoadDirectoryContents()
         {
             lvFiles.Items.Clear();
-
             isShowingDrives = false;
 
             try
@@ -70,7 +59,6 @@ namespace FileFolderManager
                 foreach (FileSystemInfo item in contents)
                 {
                     ListViewItem row = new ListViewItem(item.Name);
-
                     row.Tag = item.FullName;
 
                     if (item is DirectoryInfo)
@@ -85,10 +73,8 @@ namespace FileFolderManager
                     }
 
                     row.SubItems.Add(item.LastWriteTime.ToString("g"));
-
                     lvFiles.Items.Add(row);
                 }
-
             }
             catch (UnauthorizedAccessException)
             {
@@ -112,7 +98,6 @@ namespace FileFolderManager
                 if (navigationService.CanGoBack)
                 {
                     navigationService.GoBack();
-
                     UpdateCurrentPath();
                     LoadDirectoryContents();
                 }
@@ -127,22 +112,18 @@ namespace FileFolderManager
             }
         }
 
-
-
         private void lvFiles_DoubleClick(object sender, EventArgs e)
         {
             if (lvFiles.SelectedItems.Count == 0)
                 return;
 
-            string selectedPath =
-                lvFiles.SelectedItems[0].Tag.ToString();
+            string selectedPath = lvFiles.SelectedItems[0].Tag.ToString();
 
             if (Directory.Exists(selectedPath))
             {
                 try
                 {
                     navigationService.NavigateTo(selectedPath);
-
                     UpdateCurrentPath();
                     LoadDirectoryContents();
                 }
@@ -157,14 +138,11 @@ namespace FileFolderManager
             }
         }
 
-
-
         private void NavigateToPath(string path)
         {
             try
             {
                 navigationService.NavigateTo(path);
-
                 UpdateCurrentPath();
                 LoadDirectoryContents();
             }
@@ -178,28 +156,21 @@ namespace FileFolderManager
             }
         }
 
-
         private void btnHome_Click(object sender, EventArgs e)
         {
-            string path = Environment.GetFolderPath(
-                Environment.SpecialFolder.UserProfile);
-
+            string path = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             NavigateToPath(path);
         }
 
         private void btnDesktop_Click(object sender, EventArgs e)
         {
-            string path = Environment.GetFolderPath(
-                Environment.SpecialFolder.Desktop);
-
+            string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
             NavigateToPath(path);
         }
 
         private void btnDocuments_Click(object sender, EventArgs e)
         {
-            string path = Environment.GetFolderPath(
-                Environment.SpecialFolder.MyDocuments);
-
+            string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             NavigateToPath(path);
         }
 
@@ -208,18 +179,14 @@ namespace FileFolderManager
             string path = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
                 "Downloads");
-
             NavigateToPath(path);
         }
 
         private void btnPictures_Click(object sender, EventArgs e)
         {
-            string path = Environment.GetFolderPath(
-                Environment.SpecialFolder.MyPictures);
-
+            string path = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
             NavigateToPath(path);
         }
-
 
         private void DisplayDrives()
         {
@@ -233,9 +200,7 @@ namespace FileFolderManager
                 foreach (DriveInfo drive in drives)
                 {
                     ListViewItem row = new ListViewItem(drive.Name);
-
                     row.Tag = drive.RootDirectory.FullName;
-
                     row.SubItems.Add(drive.DriveType.ToString());
 
                     if (drive.IsReady)
@@ -248,8 +213,7 @@ namespace FileFolderManager
                             (drive.TotalFreeSpace / (1024.0 * 1024 * 1024))
                             .ToString("N2") + " GB";
 
-                        row.SubItems.Add(
-                            $"{totalSpace} total / {freeSpace} free");
+                        row.SubItems.Add($"{totalSpace} total / {freeSpace} free");
                     }
                     else
                     {
@@ -257,7 +221,6 @@ namespace FileFolderManager
                     }
 
                     row.SubItems.Add("");
-
                     lvFiles.Items.Add(row);
                 }
             }
@@ -272,15 +235,10 @@ namespace FileFolderManager
             DisplayDrives();
         }
 
-
-
-
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             LoadDirectoryContents();
         }
-
-
 
         private void DisplaySelectedItemDetails()
         {
@@ -290,8 +248,7 @@ namespace FileFolderManager
                 return;
             }
 
-            string selectedPath =
-                lvFiles.SelectedItems[0].Tag.ToString();
+            string selectedPath = lvFiles.SelectedItems[0].Tag.ToString();
 
             try
             {
@@ -344,7 +301,6 @@ namespace FileFolderManager
                 {
                     lblFileDetails.Text = "This item no longer exists.";
                 }
-
             }
             catch (Exception ex)
             {
@@ -368,9 +324,6 @@ namespace FileFolderManager
 
             return $"{size:N2} {sizes[order]}";
         }
-
-
-
 
         private void btnDriveInformation_Click(object sender, EventArgs e)
         {
@@ -424,12 +377,8 @@ namespace FileFolderManager
             }
         }
 
-
-
-
         private void lblTitle_Click(object sender, EventArgs e)
         {
-
         }
 
         private void lvFiles_SelectedIndexChanged(object sender, EventArgs e)
@@ -442,14 +391,14 @@ namespace FileFolderManager
                 else
                     _selectedFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, item.Text);
             }
+
+            DisplaySelectedItemDetails();
         }
 
         private void lblOperationLog_Click(object sender, EventArgs e)
         {
-
         }
 
-        //
         private void AppendLogLine(string line)
         {
             if (rtbLog == null || rtbLog.IsDisposed)
@@ -466,76 +415,6 @@ namespace FileFolderManager
                 ofd.Title = "Select a text file to read";
                 ofd.Filter = "Text & Code Files (*.txt;*.log;*.cs;*.json;*.xml;*.csv;*.md)|*.txt;*.log;*.cs;*.json;*.xml;*.csv;*.md|All Files (*.*)|*.*";
                 ofd.FilterIndex = 1;
-            DisplaySelectedItemDetails();
-        }
-
-        private void lblOperationLog_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtCurrentPath_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblOperations_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnOpen_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnSearch_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnDriveInfo_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pnlNavigation_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnCreateFile_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnWriteFile_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnCreateFolder_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnCopyMove_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnReadFIle_Click(object sender, EventArgs e)
-        {
 
                 if (ofd.ShowDialog(this) == DialogResult.OK)
                 {
@@ -545,6 +424,51 @@ namespace FileFolderManager
             }
             return string.Empty;
         }
+
+        private void txtCurrentPath_TextChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void lblOperations_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnOpen_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnDriveInfo_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void pnlNavigation_Paint(object sender, PaintEventArgs e)
+        {
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnCreateFile_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnCreateFolder_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnCopyMove_Click(object sender, EventArgs e)
+        {
+        }
+
         private string GetTargetFilePathForWrite()
         {
             using (SaveFileDialog sfd = new SaveFileDialog())
@@ -552,7 +476,7 @@ namespace FileFolderManager
                 sfd.Title = "Choose a file to write to (or type a new file name)";
                 sfd.Filter = "All Files (*.*)|*.*|Text Files (*.txt)|*.txt";
                 sfd.FilterIndex = 1;
-                sfd.OverwritePrompt = false; 
+                sfd.OverwritePrompt = false;
 
                 if (!string.IsNullOrWhiteSpace(_selectedFilePath))
                 {
@@ -607,7 +531,6 @@ namespace FileFolderManager
                 viewForm.ShowDialog(this);
             }
         }
-        //
 
         private void ShowRichFileWindow(string filePath)
         {
@@ -627,7 +550,6 @@ namespace FileFolderManager
             }
         }
 
-        //
         private void btnReadFIle_Click(object sender, EventArgs e)
         {
             string targetPath = GetTargetFilePathForRead();
@@ -671,7 +593,7 @@ namespace FileFolderManager
                 appendToLogUi: AppendLogLine
             );
         }
-        //
+
         private string PromptForTextToWrite(string filePath)
         {
             using (Form inputForm = new Form())
@@ -722,11 +644,8 @@ namespace FileFolderManager
             }
         }
 
-
-        //
         private void btnWriteFile_Click(object sender, EventArgs e)
         {
-
             string targetPath = GetTargetFilePathForWrite();
             if (string.IsNullOrWhiteSpace(targetPath))
             {
@@ -775,9 +694,16 @@ namespace FileFolderManager
         }
 
         private void btnClearLog_Click(object sender, EventArgs e)
+        {
+            _syncAndLog.ResetCountsAndLogFile();
+            if (rtbLog != null && !rtbLog.IsDisposed)
+                rtbLog.Clear();
+
+            AppendLogLine($"[{DateTime.Now:hh:mm:ss tt}] Log cleared and counters reset.");
+        }
+
         private void btnDelete_Click(object sender, EventArgs e)
         {
-
         }
 
         private void picOperationsLogIcon_Click(object sender, EventArgs e)
@@ -789,15 +715,9 @@ namespace FileFolderManager
             AppendLogLine($"[{DateTime.Now:hh:mm:ss tt}] Log cleared and counters reset.");
         }
 
-        // A ready method for all 
         public void LogTeamOperation(string operationType, string details)
         {
             _syncAndLog.RecordOperation(operationType, details, rtbLog, AppendLogLine);
         }
-
-
-
-
-
     }
 }
