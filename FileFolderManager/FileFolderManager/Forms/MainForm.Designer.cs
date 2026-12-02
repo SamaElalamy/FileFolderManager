@@ -656,6 +656,7 @@
             this.btnClearLog.TabIndex = 2;
             this.btnClearLog.Text = "Clear Log";
             this.btnClearLog.UseVisualStyleBackColor = false;
+            this.btnClearLog.Click += new System.EventHandler(this.btnClearLog_Click);
             // 
             // rtbLog
             // 
