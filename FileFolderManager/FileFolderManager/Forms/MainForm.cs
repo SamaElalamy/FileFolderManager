@@ -734,3 +734,140 @@ namespace FileFolderManager
         }
     }
 }
+
+namespace FileFolderManager.Services
+{
+    internal class NavigationService
+    {
+        private readonly Stack<string> previousPaths = new Stack<string>();
+
+        public string CurrentPath { get; private set; }
+        public bool CanGoBack => previousPaths.Count > 0;
+
+        public void NavigateTo(string path)
+        {
+            if (!Directory.Exists(path))
+                throw new DirectoryNotFoundException("The folder does not exist.");
+
+            if (!string.IsNullOrEmpty(CurrentPath) && CurrentPath != path)
+                previousPaths.Push(CurrentPath);
+
+            CurrentPath = path;
+        }
+
+        public void GoBack()
+        {
+            if (CanGoBack)
+                CurrentPath = previousPaths.Pop();
+        }
+
+        public List<FileSystemInfo> GetDirectoryContents()
+        {
+            return new DirectoryInfo(CurrentPath).GetFileSystemInfos().ToList();
+        }
+
+        public List<DriveInfo> GetDrives()
+        {
+            return DriveInfo.GetDrives().ToList();
+        }
+    }
+
+    internal class FileTextService
+    {
+        public void ReadTextFileOnThread(string path, Form form,
+            Action<string> onSuccess, Action<string> onError, Action<string> appendToLogUi)
+        {
+            Task.Run(() => File.ReadAllText(path, Encoding.UTF8)).ContinueWith(task =>
+            {
+                if (form.IsDisposed || !form.IsHandleCreated)
+                    return;
+
+                form.BeginInvoke((Action)(() =>
+                {
+                    if (task.IsFaulted)
+                        onError(task.Exception.GetBaseException().Message);
+                    else
+                    {
+                        appendToLogUi("Read completed: " + Path.GetFileName(path));
+                        onSuccess(task.Result);
+                    }
+                }));
+            });
+        }
+
+        public void WriteTextFileOnThread(string path, string content, bool append, Form form,
+            Action onSuccess, Action<string> onError, Action<string> appendToLogUi)
+        {
+            Task.Run(() =>
+            {
+                if (append)
+                    File.AppendAllText(path, content, Encoding.UTF8);
+                else
+                    File.WriteAllText(path, content, Encoding.UTF8);
+            }).ContinueWith(task =>
+            {
+                if (form.IsDisposed || !form.IsHandleCreated)
+                    return;
+
+                form.BeginInvoke((Action)(() =>
+                {
+                    if (task.IsFaulted)
+                        onError(task.Exception.GetBaseException().Message);
+                    else
+                    {
+                        appendToLogUi("Write completed: " + Path.GetFileName(path));
+                        onSuccess();
+                    }
+                }));
+            });
+        }
+    }
+
+    internal class SyncAndLogManager
+    {
+        private readonly object syncLock = new object();
+        private readonly string logPath = Path.Combine(
+            AppDomain.CurrentDomain.BaseDirectory, "operation_log.txt");
+        private int operationCount;
+
+        public void RecordOperation(string operationType, string details,
+            RichTextBox log, Action<string> appendToLogUi)
+        {
+            string line;
+            lock (syncLock)
+            {
+                operationCount++;
+                line = $"[{DateTime.Now:hh:mm:ss tt}] {operationType}: {details}";
+                try
+                {
+                    File.AppendAllText(logPath, line + Environment.NewLine, Encoding.UTF8);
+                }
+                catch
+                {
+                    // Keep the form usable if the log file cannot be written.
+                }
+            }
+
+            if (log != null && !log.IsDisposed && log.IsHandleCreated && log.InvokeRequired)
+                log.BeginInvoke((Action)(() => appendToLogUi(line)));
+            else
+                appendToLogUi(line);
+        }
+
+        public void ResetCountsAndLogFile()
+        {
+            lock (syncLock)
+            {
+                operationCount = 0;
+                try
+                {
+                    File.WriteAllText(logPath, string.Empty, Encoding.UTF8);
+                }
+                catch
+                {
+                    // Keep the form usable if the log file cannot be cleared.
+                }
+            }
+        }
+    }
+}
