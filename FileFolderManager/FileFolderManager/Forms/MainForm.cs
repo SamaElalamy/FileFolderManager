@@ -14,7 +14,7 @@ namespace FileFolderManager
 {
     public partial class MainForm : System.Windows.Forms.Form
     {
-        private readonly SyncAndLogManager _syncAndLog = new SyncAndLogManager();
+        private readonly SyncAndLogManager _syncAndLog = SyncAndLogManager.Instance;
         private readonly FileTextService _fileTextService = new FileTextService();
         private string _selectedFilePath = string.Empty;
  
