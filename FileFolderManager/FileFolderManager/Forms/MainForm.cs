@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,7 +17,10 @@ namespace FileFolderManager
         private readonly SyncAndLogManager _syncAndLog = new SyncAndLogManager();
         private readonly FileTextService _fileTextService = new FileTextService();
         private string _selectedFilePath = string.Empty;
+ 
         private FileOperations _ops;
+
+
 
         private NavigationService navigationService = new NavigationService();
         private bool isShowingDrives = false;
@@ -26,12 +29,14 @@ namespace FileFolderManager
         {
             InitializeComponent();
 
+
             _ops = new FileOperations((type, msg) => LogTeamOperation(type, msg));
 
             btnCreateFile.Click += btnCreateFile_Click;
             btnCreateFolder.Click += btnCreateFolder_Click;
             btnDelete.Click += btnDelete_Click;
             btnOpen.Click += btnOpen_Click;
+
 
             btnBack.Click += bntBack_Click;
             btnResfresh.Click += btnRefresh_Click;
@@ -51,7 +56,11 @@ namespace FileFolderManager
             navigationService.NavigateTo(initialPath);
 
             UpdateCurrentPath();
+
             LoadDirectoryContents();
+
+            Shown += (sender, e) => LoadDirectoryContents();
+
         }
 
         private void LoadDirectoryContents()
@@ -92,6 +101,54 @@ namespace FileFolderManager
             {
                 MessageBox.Show("Error loading directory: " + ex.Message);
             }
+            string path = navigationService.CurrentPath;
+
+            Task.Run(() => new DirectoryInfo(path).GetFileSystemInfos().ToList())
+                .ContinueWith(task =>
+                {
+                    if (IsDisposed || !IsHandleCreated)
+                        return;
+
+                    BeginInvoke((Action)(() =>
+                    {
+                        if (IsDisposed || navigationService.CurrentPath != path)
+                            return;
+
+                        try
+                        {
+                            List<FileSystemInfo> contents = task.GetAwaiter().GetResult();
+
+                            foreach (FileSystemInfo item in contents)
+                            {
+                                ListViewItem row = new ListViewItem(item.Name);
+                                row.Tag = item.FullName;
+
+                                if (item is DirectoryInfo)
+                                {
+                                    row.SubItems.Add("Folder");
+                                    row.SubItems.Add("");
+                                }
+                                else if (item is FileInfo file)
+                                {
+                                    row.SubItems.Add("File");
+                                    row.SubItems.Add(file.Length.ToString("N0") + " bytes");
+                                }
+
+                                row.SubItems.Add(item.LastWriteTime.ToString("g"));
+                                lvFiles.Items.Add(row);
+                            }
+                        }
+                        catch (UnauthorizedAccessException)
+                        {
+                            MessageBox.Show("Access denied to this folder.");
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Error loading directory: " + ex.Message);
+                        }
+                    }));
+                });
+
         }
 
         private void UpdateCurrentPath()
@@ -441,7 +498,6 @@ namespace FileFolderManager
         {
         }
 
-
         private void btnSearch_Click(object sender, EventArgs e)
         {
         }
@@ -455,10 +511,6 @@ namespace FileFolderManager
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void picOperationsLogIcon_Click(object sender, EventArgs e)
         {
         }
 
@@ -703,6 +755,7 @@ namespace FileFolderManager
             AppendLogLine($"[{DateTime.Now:hh:mm:ss tt}] Log cleared and counters reset.");
         }
 
+
         // Create / Delete / Open 
 
         private string GetSelectedPath()
@@ -797,6 +850,17 @@ namespace FileFolderManager
             }
 
             _ops.Open(path);
+        }
+            
+
+        private void picOperationsLogIcon_Click(object sender, EventArgs e)
+        {
+            _syncAndLog.ResetCountsAndLogFile();
+            if (rtbLog != null && !rtbLog.IsDisposed)
+                rtbLog.Clear();
+
+            AppendLogLine($"[{DateTime.Now:hh:mm:ss tt}] Log cleared and counters reset.");
+
         }
 
         public void LogTeamOperation(string operationType, string details)
