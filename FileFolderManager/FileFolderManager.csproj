@@ -60,6 +60,7 @@
     </Compile>
     <Compile Include="FileFolderManager\Services\FileTextService.cs" />
     <Compile Include="FileFolderManager\Services\SyncAndLogManager.cs" />
+    <Compile Include="FileFolderManager\Services\FileOperations.cs" />
     <Compile Include="FileFolderManager\Services\NavigationService.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
