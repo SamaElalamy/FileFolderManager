@@ -36,6 +36,7 @@ namespace FileFolderManager
             btnCreateFolder.Click += btnCreateFolder_Click;
             btnDelete.Click += btnDelete_Click;
             btnOpen.Click += btnOpen_Click;
+            btnSearch.Click += btnSearch_Click;
 
 
             btnBack.Click += bntBack_Click;
@@ -498,10 +499,102 @@ namespace FileFolderManager
         {
         }
 
-        private void btnSearch_Click(object sender, EventArgs e)
+        private List<string> CollectMatchingEntries(string rootPath, string lowerQuery)
         {
+            List<string> results = new List<string>();
+
+            try
+            {
+                foreach (string entry in Directory.EnumerateFileSystemEntries(rootPath))
+                {
+                    string name = Path.GetFileName(entry);
+                    if (!string.IsNullOrEmpty(name) && name.ToLowerInvariant().Contains(lowerQuery))
+                    {
+                        results.Add(entry);
+                    }
+
+                    if (Directory.Exists(entry))
+                    {
+                        results.AddRange(CollectMatchingEntries(entry, lowerQuery));
+                    }
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
+            catch (PathTooLongException)
+            {
+            }
+
+            return results;
         }
 
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            string currentPath = isShowingDrives ? string.Empty : navigationService.CurrentPath;
+
+            if (string.IsNullOrWhiteSpace(currentPath) || !Directory.Exists(currentPath))
+            {
+                MessageBox.Show(this, "Please open a valid folder first before searching.", "Search Files",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string query = PromptForName("Search Files (enter name or extension)");
+            if (string.IsNullOrWhiteSpace(query))
+                return;
+
+            string lowerQuery = query.Trim().ToLowerInvariant();
+            lvFiles.Items.Clear();
+            isShowingDrives = false;
+
+            try
+            {
+                List<string> matches = CollectMatchingEntries(currentPath, lowerQuery);
+
+                foreach (string entryPath in matches)
+                {
+                    if (Directory.Exists(entryPath))
+                    {
+                        DirectoryInfo dir = new DirectoryInfo(entryPath);
+                        ListViewItem row = new ListViewItem(dir.Name);
+                        row.Tag = dir.FullName;
+                        row.SubItems.Add("Folder");
+                        row.SubItems.Add("");
+                        row.SubItems.Add(dir.LastWriteTime.ToString("g"));
+                        lvFiles.Items.Add(row);
+                    }
+                    else if (File.Exists(entryPath))
+                    {
+                        FileInfo file = new FileInfo(entryPath);
+                        ListViewItem row = new ListViewItem(file.Name);
+                        row.Tag = file.FullName;
+                        row.SubItems.Add("File");
+                        row.SubItems.Add(FormatSize(file.Length));
+                        row.SubItems.Add(file.LastWriteTime.ToString("g"));
+                        lvFiles.Items.Add(row);
+                    }
+                }
+
+                LogTeamOperation("Search", $"Found {matches.Count} result(s) for '{query}' in '{currentPath}'.");
+
+                if (matches.Count == 0)
+                {
+                    MessageBox.Show(this, $"No files or folders matched '{query}'.", "Search Results",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, "Access to one or more subfolders was denied during search.", "Search Warning",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Search Error: " + ex.Message, "Search Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private void btnDriveInfo_Click(object sender, EventArgs e)
         {
         }
